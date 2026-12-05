@@ -69,15 +69,7 @@ If you get 80%+, something's probably leaking. Check your split first.
 
 The interesting result here isn't a big accuracy number. It's whether quantum can even match classical on a tiny 4-feature problem, and how much longer it takes to do it. If it matches, the next question is what happens with richer feature maps and more qubits — not with this setup.
 
-Fill this in after your run:
 
-| Model | Accuracy | F1 | Train time |
-|---|---|---|---|
-| Logistic Regression |  |  |  |
-| Random Forest |  |  |  |
-| SVM RBF |  |  |  |
-| QSVC (quantum) |  |  |  |
-| VQC (quantum) |  |  |  |
 
 Results go to `results/metrics.json` and `results/comparison.png`.
 
