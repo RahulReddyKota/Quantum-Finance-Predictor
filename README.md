@@ -1,8 +1,8 @@
 # Quantum Finance Predictor
 
-**Question:** Can a quantum classifier beat a classical model at predicting next-day stock movement, when both get the same FinBERT sentiment + technical features?
+**Question:** Can a quantum classifier beat a classical model at predicting next-day stock movement, when both get the same FinBERT sentiment + technical features
 
-**Answer to find this weekend:** Probably not on accuracy alone — and that's the interesting result. The point is to show *where* quantum helps, where it doesn't, and how to run it honestly on a simulator.
+**Answer to find this weekend:** Probably not on accuracy alone and that's the interesting result. The point is to show *where* quantum helps, where it doesn't, and how to run it honestly on a simulator.
 
 Built as an upgrade to the classic Trading on Trends project: FinBERT sentiment + OHLCV technicals, now with a quantum model in the comparison.
 
