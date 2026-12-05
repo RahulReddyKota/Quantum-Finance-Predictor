@@ -8,7 +8,7 @@
 
 ## Why I built this
 
-I've done the classical version of this before — my Trading on Trends project, where FinBERT sentiment + technicals tried to predict next-day movement. It worked okay, like most finance models do. Okay, not magic.
+I have done the classical version of this before — my Trading on Trends project, where FinBERT sentiment + technicals tried to predict next-day movement. It worked okay, like most finance models do. Okay, not magic.
 
 This weekend I wanted to try the same idea, but with a quantum model in the mix. Not because I thought quantum would suddenly win, but because I was curious: if you give both sides the exact same features and the exact same split, what actually happens?
 
@@ -71,6 +71,8 @@ This is from a real run on `data/dataset.csv` — 751 rows, train 601 / test 150
 | Random Forest | 0.513 | 0.622 | 0.58s |
 | SVM RBF | 0.500 | 0.664 | 0.01s |
 | QSVC (quantum) | 0.500 | 0.619 | 93.7s |
+|VQC (quantum)   | 0.507|  0.543 | 18.8s |
+
 
 
 Honestly? That's about what I expected — around 50–55% for all of them. That's normal for next-day direction. Markets are noisy, and sentiment helps a little, it doesn't solve it.
