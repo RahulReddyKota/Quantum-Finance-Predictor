@@ -8,9 +8,9 @@
 
 ## Why I built this
 
-I have done the classical version of this before — my Trading on Trends project, where FinBERT sentiment + technicals tried to predict next-day movement. It worked okay, like most finance models do. Okay, not magic.
+I have done the classical version of this before — my Trading on Trends project, where FinBERT sentiment + technicals tried to predict next-day movement. It worked okay, like most finance models do. 
 
-This weekend I wanted to try the same idea, but with a quantum model in the mix. Not because I thought quantum would suddenly win, but because I was curious: if you give both sides the exact same features and the exact same split, what actually happens?
+This weekend I wanted to try the same idea, but with a quantum model in the mix. Not because I thought quantum would suddenly win, but because I was curious if you give both sides the exact same features and the exact same split, what actually happens?
 
 So that's what this is. A small, honest experiment. No real quantum hardware, just the Aer simulator. No big claims.
 
