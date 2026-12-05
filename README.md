@@ -61,15 +61,25 @@ streamlit run app.py
 
 One thing to know: QSVC gets slow fast on a simulator because the kernel is O(n²). That's why the default caps quantum training at 300 rows. It's not a bug, it's just how it is on a simulator.
 
-## What to expect
+## Results
 
-Honestly? Expect around 50–55% accuracy for all of them. That's normal for next-day direction — markets are noisy, and sentiment helps a little, it doesn't solve it.
+This is from a real run on `data/dataset.csv` — 751 rows, train 601 / test 150, time-based split. Test base rate was 0.553 up days, so 0.50 is basically a coin flip here.
+
+| Model | Accuracy | F1 | Train time |
+|---|---|---|---|
+| Logistic Regression | 0.533 | 0.696 | 0.01s |
+| Random Forest | 0.513 | 0.622 | 0.58s |
+| SVM RBF | 0.500 | 0.664 | 0.01s |
+| QSVC (quantum) | *running* | *running* | *running* |
+| VQC (quantum) | *to run* | *to run* | *to run* |
+
+Honestly? That's about what I expected — around 50–55% for all of them. That's normal for next-day direction. Markets are noisy, and sentiment helps a little, it doesn't solve it.
+
+One note: the sentiment in this run was lexicon-based, not FinBERT yet, because I ran it locally without the transformer model. Run it in Colab and FinBERT will score the headlines properly — the numbers will shift a bit, but I wouldn't expect them to jump.
 
 If you get 80%+, something's probably leaking. Check your split first.
 
 The interesting result here isn't a big accuracy number. It's whether quantum can even match classical on a tiny 4-feature problem, and how much longer it takes to do it. If it matches, the next question is what happens with richer feature maps and more qubits — not with this setup.
-
-
 
 Results go to `results/metrics.json` and `results/comparison.png`.
 
@@ -108,6 +118,7 @@ notebooks/
 This is a learning project, not investment advice. It's about comparing models fairly, not about picking stocks.
 
 Built with Python, Qiskit, Qiskit Machine Learning + Aer, FinBERT (`ProsusAI/finbert`), yfinance, scikit-learn, and Streamlit.
+
 
 
 
