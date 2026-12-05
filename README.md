@@ -70,8 +70,8 @@ This is from a real run on `data/dataset.csv` — 751 rows, train 601 / test 150
 | Logistic Regression | 0.533 | 0.696 | 0.01s |
 | Random Forest | 0.513 | 0.622 | 0.58s |
 | SVM RBF | 0.500 | 0.664 | 0.01s |
-| QSVC (quantum) | *running* | *running* | *running* |
-| VQC (quantum) | *to run* | *to run* | *to run* |
+| QSVC (quantum) | 0.500 | 0.619 | 93.7s |
+
 
 Honestly? That's about what I expected — around 50–55% for all of them. That's normal for next-day direction. Markets are noisy, and sentiment helps a little, it doesn't solve it.
 
