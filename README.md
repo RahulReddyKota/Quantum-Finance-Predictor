@@ -1,102 +1,123 @@
 # Quantum Finance Predictor
 
-**Question:** Can a quantum classifier beat a classical model at predicting next-day stock movement, when both get the same FinBERT sentiment + technical features
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RahulReddyKota/quantum-finance-predictor/blob/main/notebooks/Quantum_Finance_Predictor_Colab.ipynb)
 
-**Answer to find this weekend:** Probably not on accuracy alone and that's the interesting result. The point is to show *where* quantum helps, where it doesn't, and how to run it honestly on a simulator.
+> Can a quantum classifier beat normal ML at predicting where a stock goes next? I built this to find out, using FinBERT sentiment + RSI/MACD for AAPL, with QSVC and VQC on Qiskit Aer vs Logistic Regression, Random Forest and SVM.
 
-Built as an upgrade to the classic Trading on Trends project: FinBERT sentiment + OHLCV technicals, now with a quantum model in the comparison.
+**Topics:** `quantum-computing, qiskit, quantum-machine-learning, finbert, stock-prediction, machine-learning, python, streamlit, finance`
 
-## What you build
+## Why I built this
 
-- Daily dataset for a single ticker (default: `AAPL`, 2023-01-01 to 2025-12-31)
-- 4 features only — so it fits on 4 qubits and trains fast on a simulator:
-  1. `sentiment` — FinBERT daily mean score (positive − negative), from headlines
-  2. `rsi_norm` — RSI(14), scaled to 0–1
-  3. `macd_norm` — MACD histogram, z-scored
-  4. `ret_1d` — previous-day return, clipped
-- Target: `1` if next-day close > today close, else `0`
-- Models, all on the same train/test split (time-based, no shuffling):
-  - Logistic Regression (classical baseline)
-  - Random Forest (classical baseline)
-  - SVM RBF (classical baseline)
-  - **QSVC** — Quantum Support Vector Classifier with a `ZZFeatureMap` quantum kernel
-  - **VQC** — Variational Quantum Classifier (stretch goal, slower)
-- Output: `results/metrics.json`, `results/comparison.png`, and a Streamlit demo
+I've done the classical version of this before — my Trading on Trends project, where FinBERT sentiment + technicals tried to predict next-day movement. It worked okay, like most finance models do. Okay, not magic.
 
-## Quick start (Colab — recommended, ~15 min)
+This weekend I wanted to try the same idea, but with a quantum model in the mix. Not because I thought quantum would suddenly win, but because I was curious: if you give both sides the exact same features and the exact same split, what actually happens?
 
-Open `notebooks/Quantum_Finance_Predictor_Colab.ipynb` in Colab, Run All.
-It installs everything, downloads AAPL + FinBERT, trains all models, and prints the comparison table.
+So that's what this is. A small, honest experiment. No real quantum hardware, just the Aer simulator. No big claims.
 
-## Quick start (local)
+## What it does
+
+It predicts one simple thing for AAPL: will tomorrow's close be up or down?
+
+I kept it to 4 features on purpose, so it fits on 4 qubits and doesn't take forever on a simulator:
+
+1. **Sentiment** — FinBERT score for that day's headlines (positive minus negative)
+2. **RSI** — RSI(14), scaled to 0–1
+3. **MACD** — MACD histogram, z-scored
+4. **Yesterday's return** — clipped, so one wild day doesn't break everything
+
+Target is 1 if tomorrow closes higher, 0 if it doesn't. The split is time-based, no shuffling — I didn't want any leakage sneaking in.
+
+Then I run everyone on the same data:
+
+- Logistic Regression, Random Forest, SVM — the classical side
+- **QSVC** — quantum kernel with a ZZFeatureMap, this is the main quantum model
+- **VQC** — variational quantum classifier, slower, more of a stretch goal
+
+The dataset is real AAPL prices from 2023 to 2025 — 751 trading days in `data/dataset.csv`. The headlines in `data/sample_headlines.csv` are samples to get you started; for a proper run, swap in dated headlines for your ticker and re-run FinBERT.
+
+## How to run it
+
+**Easiest way — Colab, about 15 minutes:**
+
+Open `notebooks/Quantum_Finance_Predictor_Colab.ipynb` and hit Run All. It installs everything, downloads the data and FinBERT, and prints the comparison.
+
+Or if you just want to paste one file, use `quantum_finance_predictor_colab.py` — paste the whole thing into one Colab cell and run it.
+
+**Locally:**
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# Full pipeline: data -> features -> classical + quantum -> results/
+# Full run: classical + quantum
 python run.py --ticker AAPL --start 2023-01-01 --end 2025-12-31 --quantum qsvc
 
-# Classical only (fast, no Qiskit needed for this mode)
+# Just classical, if you want a quick check first
 python run.py --ticker AAPL --quantum none
 
-# Streamlit demo
+# Demo
 streamlit run app.py
 ```
 
-> Qiskit runs on the Aer simulator here — no quantum hardware, no IBM account needed. Keep the training set small (default: max 300 train rows for quantum, sampled from the time split) or QSVC will be slow. That's intentional, and it's in the README results section.
+One thing to know: QSVC gets slow fast on a simulator because the kernel is O(n²). That's why the default caps quantum training at 300 rows. It's not a bug, it's just how it is on a simulator.
 
-## Files
+## What to expect
+
+Honestly? Expect around 50–55% accuracy for all of them. That's normal for next-day direction — markets are noisy, and sentiment helps a little, it doesn't solve it.
+
+If you get 80%+, something's probably leaking. Check your split first.
+
+The interesting result here isn't a big accuracy number. It's whether quantum can even match classical on a tiny 4-feature problem, and how much longer it takes to do it. If it matches, the next question is what happens with richer feature maps and more qubits — not with this setup.
+
+Fill this in after your run:
+
+| Model | Accuracy | F1 | Train time |
+|---|---|---|---|
+| Logistic Regression |  |  |  |
+| Random Forest |  |  |  |
+| SVM RBF |  |  |  |
+| QSVC (quantum) |  |  |  |
+| VQC (quantum) |  |  |  |
+
+Results go to `results/metrics.json` and `results/comparison.png`.
+
+## What's in here
 
 ```
-run.py                    # CLI entry point
+run.py                    # run the whole thing
 app.py                    # Streamlit demo
 requirements.txt
+quantum_finance_predictor_colab.py   # copy-paste version for Colab
 src/
-  data.py                 # yfinance download, with synthetic fallback if offline
-  indicators.py           # RSI, MACD, Bollinger %B — no extra deps
-  sentiment.py            # FinBERT, with finance-lexicon fallback
-  features.py             # merge price + sentiment, build 4 features + target
-  classical.py            # LogReg / RF / SVM baselines
-  quantum_model.py        # QSVC + VQC (Qiskit Machine Learning)
-  evaluate.py             # accuracy, F1, confusion matrix, plotting
+  data.py                 # downloads prices with yfinance, synthetic fallback if offline
+  indicators.py           # RSI, MACD, Bollinger %B
+  sentiment.py            # FinBERT, with a simple lexicon fallback
+  features.py             # merges price + sentiment, builds the 4 features
+  classical.py            # LogReg / Random Forest / SVM
+  quantum_model.py        # QSVC + VQC
+  evaluate.py             # accuracy, F1, confusion matrix, chart
 data/
-  sample_headlines.csv    # sample AAPL headlines to try FinBERT without scraping
+  aapl_prices.csv         # real AAPL prices, 2023–2025
+  dataset.csv             # ready-to-use dataset, 751 rows
+  sample_headlines.csv    # sample headlines for FinBERT
 notebooks/
   Quantum_Finance_Predictor_Colab.ipynb
-results/
-  metrics.json            # written by run.py
-  comparison.png          # written by run.py
 ```
 
-## How to read the results
+## What I'd do next
 
-Don't just report accuracy. Report all of these:
+- Try more tickers, not just AAPL
+- Walk-forward validation instead of one split
+- Try a different feature map, and see if it changes anything
+- Get real dated headlines for the full period, instead of samples
 
-| Model | Accuracy | F1 | Train time | Notes |
-|---|---|---|---|---|
-| Logistic Regression |  |  |  |  |
-| Random Forest |  |  |  |  |
-| SVM RBF |  |  |  |  |
-| QSVC (quantum) |  |  |  | 4 qubits, ZZFeatureMap |
-| VQC (quantum, optional) |  |  |  |  |
+## A quick note
 
-Expect ~50–55% accuracy for *all* of them on next-day direction. That's normal — markets are noisy. A good write-up says: "Quantum matched classical on a 4-feature problem, but took Xx longer on a simulator, so the win would have to come from richer feature maps / more qubits, not from this setup." That's a credible, hireable conclusion. Claiming 80%+ would be a red flag (likely leakage).
+This is a learning project, not investment advice. It's about comparing models fairly, not about picking stocks.
 
-## Weekend plan
+Built with Python, Qiskit, Qiskit Machine Learning + Aer, FinBERT (`ProsusAI/finbert`), yfinance, scikit-learn, and Streamlit.
 
-**Saturday AM:** `run.py --quantum none` — get data, FinBERT, features, and classical baselines working.
-**Saturday PM:** Add QSVC, run on 200–300 rows, compare.
-**Sunday AM:** Streamlit demo + `results/comparison.png`.
-**Sunday PM:** Push to GitHub, write the README results table, post on LinkedIn with the honest takeaway.
 
-## Honest limitations (put these in your README / post)
 
-- Simulator only, 4 qubits, small sample — not a claim about quantum advantage.
-- Single ticker, single time period — results won't generalize without more tickers / walk-forward validation.
-- Headlines in `data/sample_headlines.csv` are samples for demo purposes; for a real run, replace with dated headlines for your ticker and re-run FinBERT.
-- This is not investment advice. It's a direction-prediction experiment.
-
-## Stack
 
 Python 3.10+, Qiskit + Qiskit Machine Learning + Qiskit Aer, transformers (FinBERT: `ProsusAI/finbert`), torch, yfinance, pandas, numpy, scikit-learn, Streamlit, matplotlib.
