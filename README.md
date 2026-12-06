@@ -1,6 +1,6 @@
 # Quantum Finance Predictor
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RahulReddyKota/quantum-finance-predictor/blob/main/notebooks/Quantum_Finance_Predictor_Colab.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RahulReddyKota/Quantum-Finance-Predictor/blob/main/Quantum_Finance_Predictor_Colab.ipynb)
 
 > Can a quantum classifier beat normal ML at predicting where a stock goes next? I built this to find out, using FinBERT sentiment + RSI/MACD for AAPL, with QSVC and VQC on Qiskit Aer vs Logistic Regression, Random Forest and SVM.
 
@@ -39,9 +39,9 @@ The dataset is real AAPL prices from 2023 to 2025 — 751 trading days in `data/
 
 **Easiest way — Colab, about 15 minutes:**
 
-Open `notebooks/Quantum_Finance_Predictor_Colab.ipynb` and hit Run All. It installs everything, downloads the data and FinBERT, and prints the comparison.
+Open `Quantum_Finance_Predictor_Colab.ipynb` (or click the badge above) and hit Run All. It installs everything, downloads the data and FinBERT, and prints the comparison.
 
-Or if you just want to paste one file, use `quantum_finance_predictor_colab.py` — paste the whole thing into one Colab cell and run it.
+Or if you want everything in a single cell, open `Quantum_Finance.ipynb` — it's the whole pipeline in one cell, with real FinBERT sentiment merged by date.
 
 **Locally:**
 
